@@ -8,7 +8,7 @@ import typer
 from typer import rich_utils
 
 from . import output
-from .commands import auth, blocks, doctor, search
+from .commands import auth, blocks, doctor, search, suggest
 from .commands import cache as cache_cmd
 from .core.cache import help_line as cache_help_line
 from .core.version import DEV_VERSION, cli_name, installed_version, optional_module, package_summary
@@ -46,6 +46,7 @@ app.command(name="snippets")(blocks.snippets)
 app.command(name="ads")(blocks.ads)
 app.command(name="related")(blocks.related)
 app.command(name="summary")(blocks.summary)
+app.command(name="suggest")(suggest.suggest)
 for part in PARTS:
     if module := optional_module(f"{_PACKAGE_NAME}.commands.{part}"):
         module.register(app)

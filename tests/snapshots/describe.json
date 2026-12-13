@@ -1575,6 +1575,145 @@
         ]
       },
       {
+        "name": "suggest",
+        "description": "Сбор поисковых подсказок (autocomplete) из Яндекса, Google и YouTube.\n\nБесплатно и без API-ключей: возвращает список подсказок с нормализацией через rb-keys.\n\n\b\nExample: serp suggest \"купить диван\" --engine yandex --json\n         serp suggest \"seo\" --engine all --json",
+        "options": [
+          {
+            "name": "--engine",
+            "aliases": [
+              "-e"
+            ],
+            "arguments": [
+              {
+                "name": "ENGINE",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                },
+                "acceptedValues": [
+                  "yandex",
+                  "google",
+                  "youtube",
+                  "all"
+                ]
+              }
+            ],
+            "description": "Источник подсказок: yandex, google, youtube, all.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "choice"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "yandex"
+              }
+            ]
+          },
+          {
+            "name": "--lang",
+            "arguments": [
+              {
+                "name": "LANG",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Язык подсказок (например ru, en).",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "ru"
+              }
+            ]
+          },
+          {
+            "name": "--region",
+            "aliases": [
+              "-r"
+            ],
+            "arguments": [
+              {
+                "name": "REGION",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Регион для Яндекса (lr, по умолчанию 213=Москва).",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "213"
+              }
+            ]
+          },
+          {
+            "name": "--json",
+            "description": "Машиночитаемый вывод: JSON в stdout.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Не печатать ничего, кроме данных.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ],
+        "arguments": [
+          {
+            "name": "queries",
+            "required": true,
+            "arity": {
+              "minimum": 1
+            },
+            "description": "Один или несколько базовых запросов.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              },
+              {
+                "name": "x-rb-multiple",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      {
         "name": "init",
         "description": "Создать проект в папке: .serp/config.toml с очередью провайдеров и min_version.\n\nExample: serp init --non-interactive",
         "options": [

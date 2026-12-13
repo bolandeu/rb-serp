@@ -69,6 +69,7 @@ class PageData(BaseModel):
     no_results: bool = False  # сервис ответил «ничего не найдено» (код 15)
     found: int | None = None
     ai_present: bool | None = None
+    ai_overview: dict[str, Any] | None = None
     organic: list[OrganicItem] = Field(default_factory=list)
     ads: list[AdItem] = Field(default_factory=list)
     related: list[RelatedItem] = Field(default_factory=list)

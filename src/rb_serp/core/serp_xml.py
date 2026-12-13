@@ -107,10 +107,22 @@ def parse_page(xml_text: str) -> PageData:
 
     found = _text(root.find(".//response/found"))
     ai = _text(root.find(".//ai/present"))
+    ai_node = root.find(".//ai")
+    ai_overview: dict[str, object] | None = None
+    if ai_node is not None:
+        ai_text = _text(ai_node.find("text")) or _text(ai_node.find("answer"))
+        ai_sources = [
+            {"url": src_url, "domain": extract_domain(src_url), "title": _text(src.find("title"))}
+            for src in ai_node.findall(".//sources/item") + ai_node.findall(".//links/item")
+            if (src_url := _text(src.find("url")))
+        ]
+        if ai_text or ai_sources:
+            ai_overview = {"text": ai_text, "sources": ai_sources}
     return PageData(
         no_results=no_results,
         found=int(found) if found.isdigit() else None,
-        ai_present=(ai == "1") if ai else None,
+        ai_present=(ai == "1") if ai else (True if ai_overview is not None else None),
+        ai_overview=ai_overview,
         organic=organic,
         ads=ads,
         related=related,
