@@ -120,6 +120,7 @@ def collect(
     providers: list[str],
     yandex_lr: int | None = None,
     google_loc: str | None = None,
+    device: str = "mobile",
     use_cache: bool = False,
     max_age: timedelta | None = None,
     first_page_only: bool = False,
@@ -139,7 +140,7 @@ def collect(
     if google_loc is not None:
         overrides["google_loc"] = google_loc
     try:
-        per_query = [SearchParams(query=query, engine=engine, top=top, **overrides) for query in queries]
+        per_query = [SearchParams(query=query, engine=engine, top=top, device=device, **overrides) for query in queries]
     except ValidationError as exc:
         raise InvalidArguments("; ".join(err["msg"] for err in exc.errors())) from exc
 

@@ -32,6 +32,8 @@
 │ --google-loc          <str>                     Criteria ID локации Google, по умолчанию         │
 │                                                 1011969=Москва; 1012153=СПб. Все коды:           │
 │                                                 https://xmlriver.com/files/geo.csv               │
+│ --device      -d      <desktop|mobile|tablet>   Устройство выдачи: desktop, mobile, tablet.      │
+│                                                 [по умолчанию: mobile]                           │
 │ --provider    -p      <str>                     Очередь провайдеров через запятую: первый        │
 │                                                 основной, остальные фолбэки. Доступны: xmlriver  │
 │                                                 (XML River — yandex и google); xmlstock          │

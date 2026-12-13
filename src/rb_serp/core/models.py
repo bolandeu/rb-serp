@@ -82,6 +82,9 @@ class PageData(BaseModel):
         return self.found is None or self.found < FOUND_PLENTY
 
 
+DEVICES = ("desktop", "mobile", "tablet")
+
+
 class PageRequest(BaseModel):
     """Одна страница выдачи, которую нужно получить у провайдера."""
 
@@ -91,11 +94,20 @@ class PageRequest(BaseModel):
     yandex_lr: int = 213
     google_country: str = "RU"
     google_loc: str = "1011969"
+    device: str = "mobile"
+
+    @field_validator("device")
+    @classmethod
+    def device_must_be_valid(cls, v: str) -> str:
+        if v not in DEVICES:
+            raise ValueError(f"device должен быть одним из: {DEVICES}")
+        return v
 
     @property
     def region(self) -> str:
-        """Регион, от которого зависит выдача этого поисковика (часть ключа кэша)."""
-        return str(self.yandex_lr) if self.engine == "yandex" else self.google_loc
+        """Регион и устройство (если не mobile по умолчанию) — часть ключа кэша."""
+        base = str(self.yandex_lr) if self.engine == "yandex" else self.google_loc
+        return base if self.device == "mobile" else f"{base}:{self.device}"
 
 
 class PageFetch(BaseModel):
@@ -130,6 +142,14 @@ class SearchParams(BaseModel):
     yandex_lr: int = 213  # lr=213 — Москва
     google_country: str = "RU"
     google_loc: str = "1011969"  # Москва
+    device: str = "mobile"
+
+    @field_validator("device")
+    @classmethod
+    def device_must_be_valid(cls, v: str) -> str:
+        if v not in DEVICES:
+            raise ValueError(f"device должен быть одним из: {DEVICES}")
+        return v
 
     @field_validator("top")
     @classmethod

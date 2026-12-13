@@ -109,6 +109,7 @@ class SerpClient:
                 yandex_lr=params.yandex_lr,
                 google_country=params.google_country,
                 google_loc=params.google_loc,
+                device=params.device,
             )
             for query in params.get_queries()
             for engine in params.get_engines()

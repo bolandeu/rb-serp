@@ -345,6 +345,37 @@
             ]
           },
           {
+            "name": "--device",
+            "aliases": [
+              "-d"
+            ],
+            "arguments": [
+              {
+                "name": "DEVICE",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                },
+                "acceptedValues": [
+                  "desktop",
+                  "mobile",
+                  "tablet"
+                ]
+              }
+            ],
+            "description": "Устройство выдачи: desktop, mobile, tablet.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "choice"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "mobile"
+              }
+            ]
+          },
+          {
             "name": "--provider",
             "aliases": [
               "-p"
@@ -597,6 +628,37 @@
             ]
           },
           {
+            "name": "--device",
+            "aliases": [
+              "-d"
+            ],
+            "arguments": [
+              {
+                "name": "DEVICE",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                },
+                "acceptedValues": [
+                  "desktop",
+                  "mobile",
+                  "tablet"
+                ]
+              }
+            ],
+            "description": "Устройство выдачи: desktop, mobile, tablet.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "choice"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "mobile"
+              }
+            ]
+          },
+          {
             "name": "--provider",
             "aliases": [
               "-p"
@@ -819,6 +881,37 @@
               {
                 "name": "x-rb-default",
                 "value": null
+              }
+            ]
+          },
+          {
+            "name": "--device",
+            "aliases": [
+              "-d"
+            ],
+            "arguments": [
+              {
+                "name": "DEVICE",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                },
+                "acceptedValues": [
+                  "desktop",
+                  "mobile",
+                  "tablet"
+                ]
+              }
+            ],
+            "description": "Устройство выдачи: desktop, mobile, tablet.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "choice"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "mobile"
               }
             ]
           },
@@ -1049,6 +1142,37 @@
             ]
           },
           {
+            "name": "--device",
+            "aliases": [
+              "-d"
+            ],
+            "arguments": [
+              {
+                "name": "DEVICE",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                },
+                "acceptedValues": [
+                  "desktop",
+                  "mobile",
+                  "tablet"
+                ]
+              }
+            ],
+            "description": "Устройство выдачи: desktop, mobile, tablet.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "choice"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "mobile"
+              }
+            ]
+          },
+          {
             "name": "--provider",
             "aliases": [
               "-p"
@@ -1271,6 +1395,37 @@
               {
                 "name": "x-rb-default",
                 "value": null
+              }
+            ]
+          },
+          {
+            "name": "--device",
+            "aliases": [
+              "-d"
+            ],
+            "arguments": [
+              {
+                "name": "DEVICE",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                },
+                "acceptedValues": [
+                  "desktop",
+                  "mobile",
+                  "tablet"
+                ]
+              }
+            ],
+            "description": "Устройство выдачи: desktop, mobile, tablet.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "choice"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "mobile"
               }
             ]
           },

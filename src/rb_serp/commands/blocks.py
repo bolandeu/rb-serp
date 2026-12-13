@@ -39,6 +39,7 @@ def snippets(
     top: int = q.TopOpt,
     yandex_lr: int | None = q.YandexLrOpt,
     google_loc: str | None = q.GoogleLocOpt,
+    device: q.Device = q.DeviceOpt,
     provider: str | None = q.ProviderOpt,
     cache: bool = q.CacheOpt,
     max_age: str | None = q.MaxAgeOpt,
@@ -66,7 +67,7 @@ def snippets(
              serp snippets "купить диван" -e google --top 20 --json
     """
     pages = q.collect(
-        ctx, queries, engine=engine, top=top, yandex_lr=yandex_lr, google_loc=google_loc,
+        ctx, queries, engine=engine, top=top, yandex_lr=yandex_lr, google_loc=google_loc, device=device,
         provider=provider, cache=cache, max_age=max_age, force=force,
     )  # fmt: skip
     _emit(
@@ -84,6 +85,7 @@ def ads(
     engine: q.Engine = q.EngineOpt,
     yandex_lr: int | None = q.YandexLrOpt,
     google_loc: str | None = q.GoogleLocOpt,
+    device: q.Device = q.DeviceOpt,
     provider: str | None = q.ProviderOpt,
     cache: bool = q.CacheOpt,
     max_age: str | None = q.MaxAgeOpt,
@@ -111,7 +113,7 @@ def ads(
              serp ads "купить диван" -p xmlstock --cache --json
     """
     pages = q.collect(
-        ctx, queries, engine=engine, top=10, yandex_lr=yandex_lr, google_loc=google_loc,
+        ctx, queries, engine=engine, top=10, yandex_lr=yandex_lr, google_loc=google_loc, device=device,
         provider=provider, cache=cache, max_age=max_age, force=force, first_page_only=True,
     )  # fmt: skip
     _emit(
@@ -129,6 +131,7 @@ def related(
     engine: q.Engine = q.EngineOpt,
     yandex_lr: int | None = q.YandexLrOpt,
     google_loc: str | None = q.GoogleLocOpt,
+    device: q.Device = q.DeviceOpt,
     provider: str | None = q.ProviderOpt,
     cache: bool = q.CacheOpt,
     max_age: str | None = q.MaxAgeOpt,
@@ -154,7 +157,7 @@ def related(
              serp related "купить диван" -e google --cache --json
     """
     pages = q.collect(
-        ctx, queries, engine=engine, top=10, yandex_lr=yandex_lr, google_loc=google_loc,
+        ctx, queries, engine=engine, top=10, yandex_lr=yandex_lr, google_loc=google_loc, device=device,
         provider=provider, cache=cache, max_age=max_age, force=force, first_page_only=True,
     )  # fmt: skip
     _emit(ctx, services.related(pages), pages, {"searchengine": "Поисковик", "kind": "Тип", "text": "Текст"})
@@ -167,6 +170,7 @@ def summary(
     engine: q.Engine = q.EngineOpt,
     yandex_lr: int | None = q.YandexLrOpt,
     google_loc: str | None = q.GoogleLocOpt,
+    device: q.Device = q.DeviceOpt,
     provider: str | None = q.ProviderOpt,
     cache: bool = q.CacheOpt,
     max_age: str | None = q.MaxAgeOpt,
@@ -192,7 +196,7 @@ def summary(
     Example: serp summary "купить диван" -e both --cache
     """
     pages = q.collect(
-        ctx, queries, engine=engine, top=10, yandex_lr=yandex_lr, google_loc=google_loc,
+        ctx, queries, engine=engine, top=10, yandex_lr=yandex_lr, google_loc=google_loc, device=device,
         provider=provider, cache=cache, max_age=max_age, force=force, first_page_only=True,
     )  # fmt: skip
     _emit(

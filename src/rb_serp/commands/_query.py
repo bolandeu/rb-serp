@@ -19,8 +19,15 @@ class Engine(StrEnum):
     both = "both"
 
 
+class Device(StrEnum):
+    desktop = "desktop"
+    mobile = "mobile"
+    tablet = "tablet"
+
+
 QueriesArg = typer.Argument(..., help="Один или несколько поисковых запросов.")
 EngineOpt = typer.Option(Engine.yandex, "--engine", "-e", help="Поисковая система.")
+DeviceOpt = typer.Option(Device.mobile, "--device", "-d", help="Устройство выдачи: desktop, mobile, tablet.")
 TopOpt = typer.Option(10, "--top", "-n", min=10, max=100, help="Количество результатов (кратно 10).")
 YandexLrOpt = typer.Option(
     None,
@@ -63,6 +70,7 @@ def collect(
     top: int,
     yandex_lr: int | None,
     google_loc: str | None,
+    device: Device = Device.mobile,
     provider: str | None,
     cache: bool,
     max_age: str | None,
@@ -80,6 +88,7 @@ def collect(
         providers=providers,
         yandex_lr=yandex_lr,
         google_loc=google_loc,
+        device=device.value,
         use_cache=cache and not force,
         max_age=services.parse_age(max_age) if max_age else None,
         first_page_only=first_page_only,

@@ -37,9 +37,11 @@ class XmlStockProvider(XmlRiverProvider):
     def _build_params(self, request: PageRequest) -> dict:
         base: dict = {"user": self._user, "key": self._token, "query": request.query, "page": request.page}
         if request.engine == "yandex":
-            base.update({"lr": request.yandex_lr, "device": "mobile", "lang": "ru"})
+            base.update({"lr": request.yandex_lr, "device": request.device, "lang": "ru"})
         else:
             base.update({"lr": request.google_loc, "hl": "ru"})
+            if request.device != "mobile":
+                base["device"] = request.device
         base.update({"ads": 1, "related": 1})  # бесплатные доп. блоки: реклама и похожие запросы
         return base
 

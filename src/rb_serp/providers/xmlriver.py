@@ -24,9 +24,10 @@ _RETRY_DELAY = 1.0
 _RETRY_HTTP_STATUSES = frozenset({429, 500, 502, 503, 504})
 
 # Коды <error code="..."> из https://xmlriver.com/api/api-errors/
+# 101 ("Сервис временно отключен / Технические работы") не ретраим 10 раз — сразу уходим в фолбэк на запасного провайдера.
 _NO_RESULTS = 15
 _AUTH_ERRORS = frozenset({31, 42})
-_RETRY_ERRORS = frozenset({20, 21, 22, 23, 24, 101, 110, 111, 202, 203, 500})
+_RETRY_ERRORS = frozenset({20, 21, 22, 23, 24, 110, 111, 202, 203, 500})
 
 # Google: все бесплатные доп. блоки (платный только `ai` — текст ИИ-ответа, его не
 # берём), https://xmlriver.com/apidoc/api-about/. Для Яндекса доп. блоки
@@ -75,7 +76,7 @@ class XmlRiverProvider(SerpProvider):
             base.update(
                 {
                     "lr": request.yandex_lr,
-                    "device": "mobile",
+                    "device": request.device,
                     "lang": "ru",
                     "groupby": "10",
                     "page": request.page,
@@ -92,6 +93,8 @@ class XmlRiverProvider(SerpProvider):
                     "additional": _GOOGLE_ADDITIONAL,
                 }
             )
+            if request.device != "mobile":
+                base["device"] = request.device
         return base
 
     def _balance_request(self) -> tuple[str, dict]:
